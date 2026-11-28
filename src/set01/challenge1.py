@@ -1,5 +1,5 @@
 
-# Cryptopals Set 1, Challenge 1: Convert hex to Base64."""
+# Cryptopals Set 1, Challenge 1: Convert hex to Base64.
 
 from cryptopals.encoding import hex_to_base64
 

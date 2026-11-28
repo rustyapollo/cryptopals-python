@@ -9,7 +9,7 @@ def assert_hex_to_base64(hex_input, expected):
 
 def test_hex_to_base64():
     test_cases = [
-        # Cryptopals Set 1, Challenge 1 — official example
+        # Cryptopals Set 1, Challenge 1: official example
         (
             "49276d206b696c6c696e6720796f757220627261696e206c696b65206120706f69736f6e6f7573"
             "206d757368726f6f6d",
