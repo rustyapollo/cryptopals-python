@@ -43,3 +43,14 @@ def score_english(text: bytes) -> float:
         if char in CHARACTER_FREQ:
             score += CHARACTER_FREQ[char]
     return score
+
+def repeating_xor(plaintext: str, key:str) -> str:
+    # XOR the plaintext with the repeating key.
+    # Covert to bytearray for mutability.
+    plaintext_bytes = bytearray(plaintext.encode("utf-8"))
+    key_bytes = key.encode('utf-8')
+    key_length = len(key_bytes)
+    for i in range(len(plaintext_bytes)):
+        # Modulo operation ensures the key repeats as necessary.
+        plaintext_bytes[i] ^= key_bytes[i % key_length]
+    return plaintext_bytes.hex()

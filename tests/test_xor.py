@@ -1,7 +1,7 @@
 
 import pytest
 
-from cryptopals.xor import hex_xor, single_byte_xor, score_english
+from cryptopals.xor import hex_xor, single_byte_xor, score_english, repeating_xor
 
 
 # --------------------------------------------------
@@ -28,6 +28,15 @@ def assert_score_english_prefers(text1, text2):
 def assert_space_frequency():
     assert score_english(b" ") > score_english(b"z")
 
+
+def assert_repeating_xor(plaintext, key, expected_hex):
+    assert repeating_xor(plaintext, key) == expected_hex
+
+
+def assert_repeating_xor_reversible(plaintext, key):
+    encrypted = repeating_xor(plaintext, key)
+    decrypted = repeating_xor(bytes.fromhex(encrypted).decode("latin-1"), key)
+    assert decrypted == plaintext.encode("utf-8").hex()
 
 # --------------------------------------------------
 # Central test runner
@@ -130,6 +139,44 @@ def test_xor():
         (
             "Challenge 3 - Space frequency",
             assert_space_frequency,
+        ),
+        # ==========================================
+        # Challenge 5: Repeating-key XOR
+        # ==========================================
+
+        (
+            "Challenge 5 - Official example",
+            lambda: assert_repeating_xor(
+                "Burning 'em, if you ain't quick and nimble\n"
+                "I go crazy when I hear a cymbal",
+                "ICE",
+                "0b3637272a2b2e63622c2e69692a23693a2a3c6324202d623d63343c2a26226324272765272a282b2f20430a652e2c652a3124333a653e2b2027630c692b20283165286326302e27282f",
+            ),
+        ),
+
+        (
+            "Challenge 5 - Single-byte plaintext",
+            lambda: assert_repeating_xor("A", "I", "08"),
+        ),
+
+        (
+            "Challenge 5 - Plaintext shorter than key",
+            lambda: assert_repeating_xor("Hi", "ICE", "012a"),
+        ),
+
+        (
+            "Challenge 5 - Plaintext equal to key length",
+            lambda: assert_repeating_xor("ICE", "ICE", "000000"),
+        ),
+
+        (
+            "Challenge 5 - Multiple key repetitions",
+            lambda: assert_repeating_xor("ICEICE", "ICE", "000000000000"),
+        ),
+
+        (
+            "Challenge 5 - Empty plaintext",
+            lambda: assert_repeating_xor("", "ICE", ""),
         ),
     ]
 
