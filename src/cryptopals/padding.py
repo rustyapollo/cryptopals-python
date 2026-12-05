@@ -1,9 +1,9 @@
 # Padding utilities for Cryptopals.
 
 def pkcs7_pad(data: bytes, block_size: int) -> bytes:
-    # No padding is needed if the data length is already a multiple of the block size.
+    # If the data length is already a multiple of the block size, add a complete block of padding.
     if (len(data) % block_size) == 0:
-        return data 
+        return data + bytes([block_size] * block_size)
     # Apply PKCS#7 padding to the input data to make its length a multiple of block_size.
     padding_length = block_size - (len(data) % block_size)
     padding = bytes([padding_length] * padding_length)
