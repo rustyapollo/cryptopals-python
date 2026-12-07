@@ -2,6 +2,11 @@
 from Crypto.Cipher import AES
 from Crypto.Util.Padding import unpad
 
+def aes_ecb_encrypt(plaintext: bytes, key: bytes) -> bytes:
+    cipher = AES.new(key, AES.MODE_ECB)
+    ciphertext = cipher.encrypt(plaintext)
+    return ciphertext
+
 def aes_ecb_decrypt(ciphertext: bytes, key: bytes) -> bytes:
     cipher = AES.new(key, AES.MODE_ECB)
     plaintext = cipher.decrypt(ciphertext)
