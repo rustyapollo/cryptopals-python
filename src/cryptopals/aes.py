@@ -95,3 +95,13 @@ def aes_cbc_decrypt(ciphertext: bytes, key: bytes, iv: bytes) -> bytes:
         previous_block = ciphertext_block
 
     return bytes(plaintext)
+
+def count_aes_ecb_repetitions(ciphertext: bytes) -> int:
+    # Split ciphertext into 16-byte blocks.
+    blocks = [
+        ciphertext[i:i + AES.block_size]
+        for i in range(0, len(ciphertext), AES.block_size)
+    ]
+
+    # Count the number of repeated blocks.
+    return len(blocks) - len(set(blocks))
