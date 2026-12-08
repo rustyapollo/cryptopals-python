@@ -2,8 +2,9 @@
 import os
 import random
 
-from cryptopals.aes import aes_ecb_encrypt, aes_cbc_encrypt
+from cryptopals.aes import aes_cbc_encrypt, aes_ecb_encrypt
 from cryptopals.padding import pkcs7_pad
+
 
 def AesOracle():
     # Generate a random AES key.
@@ -39,10 +40,13 @@ def AesOracle():
 
     return oracle, mode
 
+
 def detect_encryption_mode(ciphertext: bytes) -> str:
     # Split the ciphertext into 16-byte blocks.
     block_size = 16
-    blocks = [ciphertext[i:i + block_size] for i in range(0, len(ciphertext), block_size)]
+    blocks = [
+        ciphertext[i : i + block_size] for i in range(0, len(ciphertext), block_size)
+    ]
 
     # Check for duplicate blocks to detect ECB mode.
     unique_blocks = set(blocks)
@@ -51,18 +55,19 @@ def detect_encryption_mode(ciphertext: bytes) -> str:
     else:
         return "CBC"
 
+
 def main():
     # Initialize the oracle with a random key and random prefix/suffix lengths.
     oracle, expected_mode = AesOracle()
 
     # Generate input data consisting of 64 zero bytes.
-    input_data = bytes([0]*64)
+    input_data = bytes([0] * 64)
 
     # Get the ciphertext from the oracle.
     ciphertext = oracle(input_data)
 
     # Print the ciphertext in hexadecimal format.
-    print("Ciphertext:", ciphertext.hex()) 
+    print("Ciphertext:", ciphertext.hex())
 
     # Detect the encryption mode.
     detected_mode = detect_encryption_mode(ciphertext)
@@ -79,4 +84,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

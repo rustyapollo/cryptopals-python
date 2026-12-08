@@ -2,6 +2,7 @@
 from cryptopals.aes import aes_cbc_decrypt, aes_cbc_encrypt
 from cryptopals.padding import pkcs7_pad, pkcs7_unpad
 
+
 def main():
     # Define the AES key and initialization vector.
     key = b"YELLOW SUBMARINE"
