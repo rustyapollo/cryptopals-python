@@ -6,17 +6,9 @@ from cryptopals.aes import aes_ecb_encrypt, count_aes_ecb_repetitions
 from cryptopals.padding import pkcs7_pad
 
 
-def AesOracle():
+def AesOracle(unknown_string: bytes):
     # Generate a random AES-128 key.
     key = os.urandom(16)
-
-    # Store the unknown Base64-encoded string.
-    unknown_string = (
-        b"Um9sbGluJyBpbiBteSA1LjAKV2l0aCBteSByYWctdG9wIGRvd24gc28gbXkg"
-        b"aGFpciBjYW4gYmxvdwpUaGUgZ2lybGllcyBvbiBzdGFuZGJ5IHdhdmluZyBq"
-        b"dXN0IHRvIHNheSBoaQpEaWQgeW91IHN0b3A/IE5vLCBJIGp1c3QgZHJvdmUg"
-        b"YnkK"
-    )
 
     # Decode the unknown string from Base64.
     unknown_bytes = base64.b64decode(unknown_string)
@@ -133,8 +125,14 @@ def byte_at_a_time_ecb_decrypt(oracle) -> bytes:
 
 
 def main():
-    # Initialize the encryption oracle.
-    oracle = AesOracle()
+    unknown_string = (
+        b"Um9sbGluJyBpbiBteSA1LjAKV2l0aCBteSByYWctdG9wIGRvd24gc28gbXkg"
+        b"aGFpciBjYW4gYmxvdwpUaGUgZ2lybGllcyBvbiBzdGFuZGJ5IHdhdmluZyBq"
+        b"dXN0IHRvIHNheSBoaQpEaWQgeW91IHN0b3A/IE5vLCBJIGp1c3QgZHJvdmUg"
+        b"YnkK"
+    )
+
+    oracle = AesOracle(unknown_string)
 
     # Discover the block size.
     block_size = find_block_size(oracle)
