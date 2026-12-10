@@ -1,4 +1,4 @@
-# Cryptopals Set 2, Challenge 12: Byte-at-a-time ECB decryption
+# Cryptopals Set 2, Challenge 12: Byte-at-a-time ECB decryption (Simpler)
 import base64
 import os
 
