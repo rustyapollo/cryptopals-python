@@ -3,9 +3,9 @@ import base64
 
 from set02.challenge14 import (
     AesOracle,
-    find_block_size,
-    detect_ecb,
     byte_at_a_time_ecb_decrypt_harder,
+    detect_ecb,
+    find_block_size,
 )
 
 
