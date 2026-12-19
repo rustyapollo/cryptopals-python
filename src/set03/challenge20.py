@@ -60,6 +60,21 @@ def break_repeating_key_xor_known_size(
     return bytes(key), plaintext
 
 
+def transpose_ciphertext(ciphertext: bytes, key_size: int) -> list[bytes]:
+    # Validate the key size.
+    if key_size <= 0:
+        raise ValueError("Key size must be greater than zero.")
+
+    # Group ciphertext bytes by their position within the key.
+    transposed_blocks = []
+
+    for i in range(key_size):
+        block = ciphertext[i::key_size]
+        transposed_blocks.append(block)
+
+    return transposed_blocks
+
+
 def main():
     # Read the Base64-encoded strings from the data file.
     with open(
