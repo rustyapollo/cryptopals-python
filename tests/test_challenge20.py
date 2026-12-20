@@ -2,7 +2,6 @@ import pytest
 
 from set03.challenge20 import transpose_ciphertext
 
-
 # --------------------------------------------------
 # Test helpers
 # --------------------------------------------------
